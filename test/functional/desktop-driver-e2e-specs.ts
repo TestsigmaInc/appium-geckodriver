@@ -1,5 +1,5 @@
 import {remote} from 'webdriverio';
-import {HOST, PORT, MOCHA_TIMEOUT, getPlatformName} from '../utils';
+import {HOST, PORT, MOCHA_TIMEOUT, getPlatformName} from '../utils.js';
 import {waitForCondition} from 'asyncbox';
 import type {Browser} from 'webdriverio';
 import * as chai from 'chai';

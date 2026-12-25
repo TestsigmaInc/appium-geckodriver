@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v6
+      with:
+        persist-credentials: false
     - uses: actions/setup-node@v6
       with:
         node-version: lts/*
@@ -35,9 +37,10 @@ jobs:
     - run: sudo apt-get install firefox
       name: Install Firefox
     - run: |
-        appium_ver=$(node -p "require('./package.json').peerDependencies?.appium")
+        # Use the appium version locked in package-lock.json, so the global server matches the peer dependency
+        appium_ver=$(node -p "require('./package-lock.json').packages['node_modules/appium'].version")
         npm install -g "appium@$appium_ver"
-        npm install
+        npm ci
       name: Install dev dependencies
     - run: |
         cwd=$(pwd)

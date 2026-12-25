@@ -1,4 +1,4 @@
-import {GeckoDriver} from '../../lib/driver';
+import {GeckoDriver} from '../../lib/driver.js';
 import {expect} from 'chai';
 
 describe('GeckoDriver', function () {

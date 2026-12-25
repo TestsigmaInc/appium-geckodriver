@@ -5,33 +5,42 @@ on:
   push:
     branches: [ master ]
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-  id-token: write # to enable use of OIDC for trusted publishing and npm provenance
+permissions: {}
 
 jobs:
   build:
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write # to enable use of OIDC for trusted publishing and npm provenance
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v6
+      with:
+        persist-credentials: false
     - name: Use Node.js
       uses: actions/setup-node@v6
       with:
         node-version: lts/*
-    - run: npm install --no-package-lock
+    - run: npm ci
       name: Install dependencies
     - run: npm run test
       name: Run NPM Test
     - run: |
-        rm -rf package-lock.json node_modules
-        # Remove dev and peer dependencies from node_modules
-        npm prune --omit=dev --omit=peer --no-package-lock
+        # Remove dev and peer dependencies from node_modules, keeping the locked versions
+        npm prune --omit=dev --omit=peer
+        # npm shrinkwrap must read the pruned node_modules, not the full lockfile
+        rm package-lock.json
       name: Remove dev dependencies and appium peer dependencies
     - run: npm shrinkwrap --omit=dev --omit=peer
       name: Create shrinkwrap
-    - run: npm install --only=dev --no-package-lock
+    - run: |
+        # npm ci prefers npm-shrinkwrap.json, which has no dev dependencies, so move it aside
+        mv npm-shrinkwrap.json "$RUNNER_TEMP/npm-shrinkwrap.json"
+        git checkout -- package-lock.json
+        npm ci
+        mv "$RUNNER_TEMP/npm-shrinkwrap.json" npm-shrinkwrap.json
       name: Install dev dependencies for the release
     - run: npx semantic-release
       env:

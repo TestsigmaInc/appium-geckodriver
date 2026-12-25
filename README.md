@@ -11,7 +11,7 @@ The driver only supports Firefox and Gecko-based web views (Android only) automa
 Under the hood this driver is a wrapper/proxy over `geckodriver` binary. Check the driver [release notes](https://github.com/mozilla/geckodriver/releases) and the [official documentation](https://developer.mozilla.org/en-US/docs/Web/WebDriver/Capabilities) to get more details on the supported features and possible pitfalls.
 
 > [!IMPORTANT]
-> Since major version *2.0.0*, this driver is only compatible with Appium 3. Use the `appium driver install gecko`
+> This version of the driver is only compatible with Appium 4. Versions *2.x* up to *2.1.12* are compatible with Appium 3. Use the `appium driver install gecko`
 > command to add it to your distribution.
 
 ## Requirements

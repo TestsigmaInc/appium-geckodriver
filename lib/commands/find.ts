@@ -1,5 +1,5 @@
-import {util} from 'appium/support';
-import type {GeckoDriver} from '../driver';
+import {util} from 'appium/support.js';
+import type {GeckoDriver} from '../driver.js';
 
 // This is needed to make lookup by image working
 export async function findElOrEls(
