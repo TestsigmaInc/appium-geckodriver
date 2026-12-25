@@ -110,12 +110,11 @@
   },
   "overrides": {
     "axios": "$axios",
-    "ws": "8.23.0",
+    "ws": "8.23.1",
+    "semver": "$semver",
     "readdir-glob": {
       "minimatch": "11.0.16"
     },
-    "glob@13.0.6": {
-      "minimatch": "11.0.16"
-    }
+    "glob@13.0.6": "14.0.6"
   }
 }
