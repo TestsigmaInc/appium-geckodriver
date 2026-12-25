@@ -7,11 +7,11 @@ import type {
   ExternalDriver,
   W3CDriverCaps,
 } from '@appium/types';
-import {BaseDriver} from 'appium/driver';
-import {GECKO_SERVER_HOST, GeckoDriverServer} from './gecko';
-import {desiredCapConstraints} from './desired-caps';
-import * as findCommands from './commands/find';
-import {formatCapsForServer} from './utils';
+import {BaseDriver} from 'appium/driver.js';
+import {GECKO_SERVER_HOST, GeckoDriverServer} from './gecko.js';
+import {desiredCapConstraints} from './desired-caps.js';
+import * as findCommands from './commands/find.js';
+import {formatCapsForServer} from './utils.js';
 
 const NO_PROXY: RouteMatcher[] = [
   ['GET', new RegExp('^/session/[^/]+/appium')],
@@ -68,11 +68,9 @@ export class GeckoDriver
   }
 
   override async createSession(
-    w3cCaps1: W3CDriverCaps<GeckoConstraints>,
-    w3cCaps2?: W3CDriverCaps<GeckoConstraints>,
-    ...args: any[]
+    w3cCaps: W3CDriverCaps<GeckoConstraints>,
   ): Promise<DefaultCreateSessionResult<GeckoConstraints>> {
-    const [sessionId, processedCaps] = await super.createSession(w3cCaps1, w3cCaps2, ...args);
+    const [sessionId, processedCaps] = await super.createSession(w3cCaps);
     this._gecko = new GeckoDriverServer(this.log, processedCaps);
     let response: StringRecord | null = null;
     try {

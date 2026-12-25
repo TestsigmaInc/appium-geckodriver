@@ -1,4 +1,4 @@
-import {formatCapsForServer} from '../../lib/utils';
+import {formatCapsForServer} from '../../lib/utils.js';
 import {expect} from 'chai';
 
 describe('formatCapsForServer', function () {
