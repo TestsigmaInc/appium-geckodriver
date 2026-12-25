@@ -59,7 +59,7 @@
     "appium": "^3.0.0-rc.2"
   },
   "dependencies": {
-    "appium-adb": "^14.0.0",
+    "appium-adb": "^17.1.1",
     "asyncbox": "^6.0.1",
     "axios": "^1.7.7",
     "bluebird": "^3.5.1",
@@ -107,5 +107,15 @@
       "./build/lib/doctor/required-checks.js",
       "./build/lib/doctor/optional-checks.js"
     ]
+  },
+  "overrides": {
+    "axios": "$axios",
+    "ws": "8.23.0",
+    "readdir-glob": {
+      "minimatch": "11.0.16"
+    },
+    "glob@13.0.6": {
+      "minimatch": "11.0.16"
+    }
   }
 }
